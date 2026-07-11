@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import 'package:lectureforge/constants/Colors.dart';
+
+const List featuresData = [
+  {
+    "id": 1,
+    "icon": Icons.mic_outlined,
+    "title": "Record & transcribe",
+    "description":
+        "Capture any lecture live. Your words become structured notes before class ends.",
+    "color": ColorConstraints.primaryAccent,
+  },
+  {
+    "id": 2,
+    "icon": Icons.layers_outlined,
+    "title": "Forge Flashcards",
+    "description":
+        "Key concepts become a ready-to-study deck — automatically, not manually.",
+    "color": ColorConstraints.glowAccent,
+  },
+  {
+    "id": 3,
+    "icon": Icons.map_outlined,
+    "title": "Mastery Map",
+    "description":
+        "See your knowledge as a constellation. Watch gaps glow amber, strengths glow teal.",
+    "color": ColorConstraints.secondaryAccent,
+  },
+  {
+    "id": 4,
+    "icon": Icons.star_border_outlined,
+    "title": "AI Tutor-Always on",
+    "description":
+        "Stuck at midnight? Your tutor never sleeps. Ask anything, get clarity in seconds",
+    "color": ColorConstraints.glowAccent,
+  },
+];
