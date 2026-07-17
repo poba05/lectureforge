@@ -63,3 +63,27 @@ const List stats = [
     "fontColor": ColorConstraints.textPrimary,
   },
 ];
+
+const List continuestudy = [
+  {
+    "id": 1,
+    "subject": "Biology",
+    "topic": "Cell Biology",
+    "percentage": .72,
+    "bg": ColorConstraints.secondaryAccent,
+  },
+  {
+    "id": 2,
+    "subject": "Econs",
+    "topic": "Keynesian Economics",
+    "percentage": .43,
+    "bg": ColorConstraints.primaryAccent,
+  },
+  {
+    "id": 3,
+    "subject": "History",
+    "topic": "World War",
+    "percentage": .33,
+    "bg": ColorConstraints.primaryAccent,
+  },
+];

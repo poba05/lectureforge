@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:lectureforge/constants/colors.dart';
 import 'package:lectureforge/constants/features_data.dart';
+import 'package:lectureforge/widgets/editablecontainer.dart';
+import 'package:lectureforge/widgets/glowingpill.dart';
 import 'package:lectureforge/widgets/statscard.dart';
+import 'package:lectureforge/widgets/weekdayindicator.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -204,7 +207,295 @@ class _DashboardState extends State<Dashboard> {
                       );
                     }),
                   ),
+                  SizedBox(height: 30),
+                  Weekdayindicator(selectedIndex: DateTime.now().weekday - 1),
+                  SizedBox(height: 30),
+                  Container(
+                    clipBehavior: Clip.hardEdge,
+                    height: 90,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: ColorConstraints.cards,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: ColorConstraints.primaryAccent.withValues(
+                          alpha: .45,
+                        ),
+                        width: .5,
+                      ),
+                    ),
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          top: -20,
+                          right: -10,
+                          child: Container(
+                            height: 120,
+                            width: 120,
+                            decoration: BoxDecoration(
+                              color: Colors.transparent,
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: ColorConstraints.primaryAccent
+                                      .withValues(alpha: .35),
+                                  blurRadius: 60,
+                                  spreadRadius: 30,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                top: 16,
+                                left: 16,
+                                bottom: 16,
+                                right: 20,
+                              ),
+                              child: GlowingPill(
+                                child: Icon(
+                                  Icons.mic_none,
+                                  size: 28,
+                                  color: ColorConstraints.background,
+                                ),
+                              ),
+                            ),
+                            Center(
+                              child: Padding(
+                                padding: const EdgeInsets.only(
+                                  top: 24,
+                                  right: 64,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Record a Lecture",
+                                      style: TextStyle(
+                                        fontSize: 18,
+                                        fontFamily: "Inter",
+                                        fontVariations: const [
+                                          FontVariation("wght", 700),
+                                        ],
+                                        color: ColorConstraints.textPrimary,
+                                      ),
+                                    ),
+                                    SizedBox(height: 2),
+                                    Text(
+                                      "Tap to Start live capture",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontFamily: "Inter",
+                                        fontVariations: const [
+                                          FontVariation("wght", 500),
+                                        ],
+                                        color: ColorConstraints.textSecondary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            Center(
+                              child: Icon(
+                                Icons.arrow_forward,
+                                color: ColorConstraints.primaryAccent,
+                                size: 18,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
                   SizedBox(height: 20),
+                  Container(
+                    height: 60,
+                    width: double.infinity,
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: ColorConstraints.cards,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: ColorConstraints.glowAccent,
+                        width: .5,
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: .start,
+                      children: [
+                        Container(
+                          height: 40,
+                          width: 40,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: ColorConstraints.glowAccent.withValues(
+                              alpha: .2,
+                            ),
+                          ),
+                          child: Icon(
+                            Icons.file_upload_outlined,
+                            size: 20,
+                            color: ColorConstraints.glowAccent,
+                          ),
+                        ),
+                        SizedBox(width: 10),
+                        Text(
+                          "Upload PDF or Slides",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontFamily: "Inter",
+                            fontVariations: [FontVariation('wght', 700)],
+                            color: ColorConstraints.textPrimary,
+                          ),
+                        ),
+                        Spacer(),
+                        Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 20,
+                          color: ColorConstraints.glowAccent,
+                        ),
+                        SizedBox(width: 2),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 40),
+                  Container(
+                    decoration: BoxDecoration(color: Colors.transparent),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Text(
+                              "Continue studying",
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontFamily: "Fraunces_serif",
+                                fontVariations: [FontVariation("wght", 700)],
+                                color: ColorConstraints.textPrimary,
+                              ),
+                            ),
+                            Row(
+                              children: [
+                                Text(
+                                  "See all",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontFamily: "Inter",
+                                    fontVariations: [
+                                      FontVariation("wght", 500),
+                                    ],
+                                    color: ColorConstraints.textSecondary,
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_ios_rounded,
+                                  size: 16,
+                                  color: ColorConstraints.textSecondary,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 5),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: List.generate(continuestudy.length, (
+                              index,
+                            ) {
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 12.0),
+                                child: SizedBox(
+                                  width: 180,
+                                  height: 100,
+                                  child: Editablecontainer(
+                                    bg: ColorConstraints.cards,
+                                    borderRadius: 12,
+                                    borderColor: ColorConstraints.textSecondary
+                                        .withValues(alpha: .2),
+                                    borderWidth: 1,
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Container(
+                                              padding: const EdgeInsets.symmetric(
+                                                horizontal: 8,
+                                                vertical: 4,
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    continuestudy[index]["bg"],
+                                                borderRadius:
+                                                    BorderRadius.circular(5),
+                                              ),
+                                              child: Text(
+                                                continuestudy[index]["subject"],
+                                                style: TextStyle(
+                                                  fontSize: 12,
+                                                  fontFamily: "Inter",
+                                                  fontVariations: const [
+                                                    FontVariation("wght", 500),
+                                                  ],
+                                                  color: ColorConstraints
+                                                      .textPrimary,
+                                                ),
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: 20,
+                                              height: 20,
+                                              child: CircularProgressIndicator(
+                                                value:
+                                                    continuestudy[index]["percentage"]
+                                                        .toDouble(),
+                                                strokeWidth: 3,
+                                                strokeCap: StrokeCap.round,
+                                                backgroundColor:
+                                                    ColorConstraints.cards,
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<Color>(
+                                                      continuestudy[index]["bg"],
+                                                    ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        Text(
+                                          continuestudy[index]["topic"],
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontFamily: "Inter",
+                                            fontVariations: const [
+                                              FontVariation("wght", 600),
+                                            ],
+                                            color: ColorConstraints.textPrimary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
