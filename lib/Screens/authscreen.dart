@@ -1,17 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:lectureforge/Screens/dashboard.dart';
 import 'package:lectureforge/constants/colors.dart';
 import 'package:lectureforge/widgets/conditionalbutton.dart';
 import 'package:lectureforge/widgets/secondarybutton.dart';
 
 class Authscreen extends StatefulWidget {
-  const Authscreen({super.key});
+  final bool isSignIn;
+  const Authscreen({super.key, required this.isSignIn});
 
   @override
   State<Authscreen> createState() => _AuthscreenState();
 }
 
 class _AuthscreenState extends State<Authscreen> {
-  bool _isSignIn = true;
+  late bool _isSignIn;
+
+  @override
+  void initState() {
+    super.initState();
+    _isSignIn = widget.isSignIn;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -175,7 +183,27 @@ class _AuthscreenState extends State<Authscreen> {
                 SizedBox(
                   width: double.infinity,
                   child: Conditionalbutton(
-                    onPressed: () {},
+                    onPressed: () {
+                      _isSignIn
+                          ? Navigator.push(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder:
+                                    (context, animation, secondaryAnimation) {
+                                      return Dashboard();
+                                    },
+                              ),
+                            )
+                          : Navigator.push(
+                              context,
+                              PageRouteBuilder(
+                                pageBuilder:
+                                    (context, animation, secondaryAnimation) {
+                                      return Authscreen(isSignIn: true);
+                                    },
+                              ),
+                            );
+                    },
                     color: ColorConstraints.primaryAccent,
                     hpadding: 15,
                     vpadding: 15,
@@ -240,7 +268,10 @@ class _AuthscreenState extends State<Authscreen> {
                       hPadding: 39,
                       vPadding: 15,
                       borderRadius: 10,
-                      bdcolor: ColorConstraints.cards,
+                      bcolor: ColorConstraints.cards,
+                      bdcolor: ColorConstraints.textSecondary.withValues(
+                        alpha: 0.2,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -271,7 +302,10 @@ class _AuthscreenState extends State<Authscreen> {
                       hPadding: 39,
                       vPadding: 15,
                       borderRadius: 10,
-                      bdcolor: ColorConstraints.cards,
+                      bcolor: ColorConstraints.cards,
+                      bdcolor: ColorConstraints.textSecondary.withValues(
+                        alpha: 0.2,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -395,7 +429,10 @@ class _RegisterFormState extends State<RegisterForm> {
             contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(
+                color: ColorConstraints.textSecondary.withValues(alpha: 0.2),
+                width: 0.5,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -438,7 +475,10 @@ class _RegisterFormState extends State<RegisterForm> {
             contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(
+                color: ColorConstraints.textSecondary.withValues(alpha: 0.2),
+                width: 0.5,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -481,7 +521,10 @@ class _RegisterFormState extends State<RegisterForm> {
             contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(
+                color: ColorConstraints.textSecondary.withValues(alpha: 0.2),
+                width: 0.5,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -524,7 +567,10 @@ class _RegisterFormState extends State<RegisterForm> {
             contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(
+                color: ColorConstraints.textSecondary.withValues(alpha: 0.2),
+                width: 0.5,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -551,6 +597,14 @@ class LoginForm extends StatefulWidget {
 
 class _LoginFormState extends State<LoginForm> {
   bool _isPasswordVisible = false;
+  TextEditingController emailcontroller = TextEditingController();
+  TextEditingController passwordcontroller = TextEditingController();
+  @override
+  void dispose() {
+    emailcontroller.dispose();
+    passwordcontroller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -569,6 +623,7 @@ class _LoginFormState extends State<LoginForm> {
         ),
         SizedBox(height: 5),
         TextFormField(
+          controller: emailcontroller,
           style: TextStyle(
             fontSize: 14,
             fontFamily: "Inter",
@@ -587,7 +642,10 @@ class _LoginFormState extends State<LoginForm> {
             contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(
+                color: ColorConstraints.textSecondary.withValues(alpha: 0.2),
+                width: 0.5,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
@@ -612,6 +670,7 @@ class _LoginFormState extends State<LoginForm> {
         ),
         SizedBox(height: 5),
         TextFormField(
+          controller: passwordcontroller,
           style: TextStyle(
             fontSize: 14,
             fontFamily: "Inter",
@@ -642,7 +701,10 @@ class _LoginFormState extends State<LoginForm> {
             contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(
+                color: ColorConstraints.textSecondary.withValues(alpha: 0.2),
+                width: 0.5,
+              ),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),

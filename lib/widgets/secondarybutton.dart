@@ -8,6 +8,7 @@ class Secondarybutton extends StatelessWidget {
   final double vPadding;
   final Color bdcolor;
   final double borderRadius;
+  final Color bcolor;
   const Secondarybutton({
     super.key,
     required this.child,
@@ -16,13 +17,14 @@ class Secondarybutton extends StatelessWidget {
     required this.vPadding,
     required this.bdcolor,
     required this.borderRadius,
+    required this.bcolor,
   });
 
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor: ColorConstraints.background,
+        backgroundColor: bcolor,
         side: BorderSide(color: bdcolor),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(borderRadius),

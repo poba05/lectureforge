@@ -36,6 +36,7 @@ class Landingpage extends StatelessWidget {
                         hPadding: 20,
                         vPadding: 10,
                         borderRadius: 50,
+                        bcolor: ColorConstraints.background,
                         bdcolor: ColorConstraints.primaryAccent,
                         onPressed: () {},
                         child: Text(
@@ -163,7 +164,7 @@ class Landingpage extends StatelessWidget {
                         PageRouteBuilder(
                           pageBuilder:
                               (context, animation, secondaryAnimation) =>
-                                  Authscreen(),
+                                  const Authscreen(isSignIn: true),
                           transitionsBuilder:
                               (context, animation, secondaryAnimation, child) {
                                 return FadeTransition(

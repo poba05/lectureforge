@@ -35,3 +35,31 @@ const List featuresData = [
     "color": ColorConstraints.glowAccent,
   },
 ];
+
+const List stats = [
+  {
+    "id": 1,
+    "value": 14,
+    "label": "day Streak",
+    "icon": Icons.local_fire_department_outlined,
+    "iconColor": ColorConstraints.primaryAccent,
+    "fontColor": ColorConstraints.primaryAccent,
+    "glow": true,
+  },
+  {
+    "id": 2,
+    "value": 248,
+    "label": "Cards Studied",
+    "icon": Icons.layers_outlined,
+    "iconColor": ColorConstraints.glowAccent,
+    "fontColor": ColorConstraints.textPrimary,
+  },
+  {
+    "id": 3,
+    "value": "18h",
+    "label": "this month",
+    "icon": Icons.schedule_outlined,
+    "iconColor": ColorConstraints.secondaryAccent,
+    "fontColor": ColorConstraints.textPrimary,
+  },
+];
