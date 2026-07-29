@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:lectureforge/Screens/authscreen.dart';
 import 'package:lectureforge/constants/colors.dart';
 import 'package:lectureforge/constants/onboarding_data.dart';
 import 'package:lectureforge/widgets/animatedbg.dart';
@@ -52,7 +53,24 @@ class _LandingpageState extends State<Landingpage>
               Align(
                 alignment: Alignment.topRight,
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      PageRouteBuilder(
+                        pageBuilder: (context, animation, secondaryAnimation) {
+                          return const Authscreen();
+                        },
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                              return FadeTransition(
+                                opacity: animation,
+                                child: child,
+                              );
+                            },
+                        transitionDuration: const Duration(milliseconds: 500),
+                      ),
+                    );
+                  },
                   child: Text(
                     "Skip",
                     style: TextStyle(
@@ -91,6 +109,7 @@ class _LandingpageState extends State<Landingpage>
                       );
                     },
                     child: Container(
+                      key: ValueKey(currentPage),
                       height: 120,
                       width: 120,
                       decoration: BoxDecoration(
@@ -192,7 +211,34 @@ class _LandingpageState extends State<Landingpage>
                 width: 300,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: nextPage,
+                  onPressed: currentPage == pages.length - 1
+                      ? () {
+                          Navigator.push(
+                            context,
+                            PageRouteBuilder(
+                              pageBuilder:
+                                  (context, animation, secondaryAnimation) {
+                                    return const Authscreen();
+                                  },
+                              transitionsBuilder:
+                                  (
+                                    context,
+                                    animation,
+                                    secondaryAnimation,
+                                    child,
+                                  ) {
+                                    return FadeTransition(
+                                      opacity: animation,
+                                      child: child,
+                                    );
+                                  },
+                              transitionDuration: const Duration(
+                                milliseconds: 500,
+                              ),
+                            ),
+                          );
+                        }
+                      : nextPage,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.blue,
                     shape: RoundedRectangleBorder(
