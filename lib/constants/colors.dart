@@ -5,12 +5,12 @@ class AppColors {
   static const Color secondaryBG = Color(0xFF111113);
   static const Color surface = Color(0xFF18181B);
   static const Color elevated = Color(0xFF222225);
-  static const Color primaryPurple = Color(0xFF7C3AED); //3
+  static const Color primaryPurple = Color(0xFF7C3AED);
   static const Color hoverPurple = Color(0xFF8B5CF6);
-  static const Color glowPurple = Color(0xFFA855F7); //4
+  static const Color glowPurple = Color(0xFFA855F7);
   static const Color blue = Color(0xFF3B82F6);
-  static const Color cyan = Color(0xFF06B6D4); //1
-  static const Color pink = Color(0xFFEC4899); //5
+  static const Color cyan = Color(0xFF06B6D4);
+  static const Color pink = Color(0xFFEC4899);
   static const Color success = Color(0xFF22C55E);
   static const Color warning = Color(0xFFF59E0B);
   static const Color error = Color(0xFFEF4444);

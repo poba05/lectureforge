@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:lectureforge/constants/colors.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class CustomTextfield extends StatelessWidget {
   final IconData icon;
   final String hint;
-  const CustomTextfield({super.key, required this.icon, required this.hint});
+  final bool ispassword;
+  const CustomTextfield({
+    super.key,
+    required this.icon,
+    required this.hint,
+    this.ispassword = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +40,9 @@ class CustomTextfield extends StatelessWidget {
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           prefixIcon: Icon(icon, color: AppColors.muted, size: 20),
+          suffixIcon: ispassword
+              ? Icon(LucideIcons.eye, color: AppColors.muted, size: 20)
+              : null,
           hintText: hint,
           hintStyle: TextStyle(
             color: AppColors.muted,
@@ -40,6 +50,7 @@ class CustomTextfield extends StatelessWidget {
             fontVariations: const [FontVariation('wght', 300)],
           ),
         ),
+        obscureText: ispassword ? true : false,
       ),
     );
   }
