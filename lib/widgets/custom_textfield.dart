@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lectureforge/constants/colors.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-class CustomTextfield extends StatelessWidget {
+class CustomTextfield extends StatefulWidget {
   final IconData icon;
   final String hint;
   final bool ispassword;
@@ -12,6 +12,13 @@ class CustomTextfield extends StatelessWidget {
     required this.hint,
     this.ispassword = false,
   });
+
+  @override
+  State<CustomTextfield> createState() => _CustomTextfieldState();
+}
+
+class _CustomTextfieldState extends State<CustomTextfield> {
+  bool _obscureText = true;
 
   @override
   Widget build(BuildContext context) {
@@ -39,18 +46,27 @@ class CustomTextfield extends StatelessWidget {
         decoration: InputDecoration(
           border: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          prefixIcon: Icon(icon, color: AppColors.muted, size: 20),
-          suffixIcon: ispassword
-              ? Icon(LucideIcons.eye, color: AppColors.muted, size: 20)
+          prefixIcon: Icon(widget.icon, color: AppColors.muted, size: 20),
+          suffixIcon: widget.ispassword
+              ? IconButton(
+                  onPressed: () {
+                    setState(() {
+                      _obscureText = !_obscureText;
+                    });
+                  },
+                  icon: Icon(LucideIcons.eye, color: AppColors.muted, size: 20),
+                  splashRadius: 20,
+                  tooltip: _obscureText ? 'Show password' : 'Hide password',
+                )
               : null,
-          hintText: hint,
+          hintText: widget.hint,
           hintStyle: TextStyle(
             color: AppColors.muted,
             fontFamily: "Geist",
             fontVariations: const [FontVariation('wght', 300)],
           ),
         ),
-        obscureText: ispassword ? true : false,
+        obscureText: widget.ispassword ? _obscureText : false,
       ),
     );
   }
