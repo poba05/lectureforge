@@ -86,7 +86,10 @@ class _DashboardState extends State<Dashboard> {
                     decoration: BoxDecoration(
                       color: AppColors.darkBlue.withValues(alpha: .5),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColors.muted, width: .1),
+                      border: Border.all(
+                        color: AppColors.muted.withValues(alpha: .2),
+                        width: .1,
+                      ),
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(20),
@@ -269,7 +272,10 @@ class _DashboardState extends State<Dashboard> {
                         decoration: BoxDecoration(
                           color: AppColors.darkBlue.withValues(alpha: .6),
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: AppColors.muted, width: .1),
+                          border: Border.all(
+                            color: AppColors.muted.withValues(alpha: .2),
+                            width: .1,
+                          ),
                         ),
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,

@@ -74,7 +74,7 @@ class _AuthscreenState extends State<Authscreen> {
                   height: 54,
                   padding: EdgeInsets.all(4),
                   decoration: BoxDecoration(
-                    color: AppColors.elevated,
+                    color: AppColors.elevated.withValues(alpha: .7),
                     borderRadius: BorderRadius.circular(27),
                   ),
                   child: Stack(
@@ -364,13 +364,13 @@ Widget signupform() {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      CustomTextfield(icon: LucideIcons.user, hint: "Username"),
+      CustomTextfield(icon: LucideIcons.user, hint: "username"),
       SizedBox(height: 10),
       CustomTextfield(icon: LucideIcons.mail, hint: "you@university.edu"),
       SizedBox(height: 10),
       CustomTextfield(
         icon: LucideIcons.lock,
-        hint: "Password",
+        hint: "password",
         ispassword: true,
       ),
     ],

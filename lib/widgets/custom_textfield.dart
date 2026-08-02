@@ -25,7 +25,7 @@ class _CustomTextfieldState extends State<CustomTextfield> {
     return Container(
       height: 54,
       decoration: BoxDecoration(
-        gradient: AppGradients.inputs,
+        gradient: AppGradients.inputs.withOpacity(0.4),
         borderRadius: BorderRadius.circular(27),
         border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
         boxShadow: [
