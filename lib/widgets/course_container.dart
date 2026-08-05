@@ -60,6 +60,8 @@ class CourseContainer extends StatelessWidget {
                             fontFamily: "Geist_mono",
                             fontVariations: const [FontVariation('wght', 700)],
                           ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                         SizedBox(height: 5),
                         Text(
@@ -70,6 +72,8 @@ class CourseContainer extends StatelessWidget {
                             fontFamily: "Geist",
                             fontVariations: const [FontVariation('wght', 700)],
                           ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ],
                     ),
